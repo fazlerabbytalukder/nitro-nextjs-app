@@ -70,3 +70,16 @@
     padding-inline: calc(var(--fw) * 88 / 1920);
   }
 }
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-nitro) 35%, transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -51,7 +51,7 @@ export default function Lineup({ flavours, featuredId }: LineupProps) {
         The lineup
       </h2>
 
-      <ul className="relative mx-auto grid grid-cols-2 items-end gap-x-6 gap-y-10 px-5 pb-16 pt-10 md:flex md:justify-between md:gap-2 md:px-8 md:pt-16 lg:block lg:h-full lg:max-w-(--fw) lg:p-0">
+      <ul className="relative mx-auto grid grid-cols-2 items-end gap-x-6 gap-y-10 px-5 pb-10 pt-10 md:flex md:justify-between md:gap-2 md:px-8 md:pt-16 lg:block lg:h-full lg:max-w-(--fw) lg:p-0">
         {flavours.map((flavour, index) => {
           const distance = Math.abs(index - featuredIndex);
           const isFeatured = distance === 0;

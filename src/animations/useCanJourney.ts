@@ -1,6 +1,7 @@
 import type { RefObject } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import type { SlotName } from "@/components/journey/CanSlot";
+import { ease, SCRUB } from "@/lib/motion";
 
 export function useCanJourney(
   containerRef: RefObject<HTMLElement | null>,
@@ -55,12 +56,12 @@ export function useCanJourney(
         first = false,
       ) => {
         const leg = gsap.timeline({
-          defaults: { ease: "power1.inOut", immediateRender: first },
+          defaults: { ease: ease.travel, immediateRender: first },
           scrollTrigger: {
             ...begin,
             endTrigger: findSlot(to),
             end: "clamp(center center)",
-            scrub: 0.6,
+            scrub: SCRUB,
             invalidateOnRefresh: true,
           },
         });
